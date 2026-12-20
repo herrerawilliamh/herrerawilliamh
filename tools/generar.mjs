@@ -276,7 +276,7 @@ function proyecto(p, m) {
   if (info) {
     let x = 32; const y = PH - 30;
     if (info.lenguaje) { o.push(`<circle cx="${x + 7}" cy="${y - 7}" r="7" fill="${v[500]}"/>`, texto(info.lenguaje, 'texto', 18, x + 22, y, M.tenue)); x += 40 + medir(limpiar(info.lenguaje, 'texto'), 'texto', 18); }
-    o.push(icono('star', x, y - 20, 22, M.acento), texto(cifra(info.estrellas), 'texto', 18, x + 28, y, M.tenue));
+    if (info.estrellas > 0) o.push(icono('star', x, y - 20, 22, M.acento), texto(cifra(info.estrellas), 'texto', 18, x + 28, y, M.tenue));
   }
   return envolver(PW, PH, `${p.titulo}: ${p.texto}`, '', o.join(''));
 }
