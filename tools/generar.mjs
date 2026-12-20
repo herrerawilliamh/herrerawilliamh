@@ -1,49 +1,60 @@
-// Genera las imágenes de los perfiles de GitHub con el kit de marca WillEdTech (BRAND.md).
+// Genera las imágenes del perfil de GitHub con el kit de marca WillEdTech (BRAND.md).
 //
-//   node tools/generar.mjs --brand <checkout de willedtech/brand> [--org <checkout de willedtech/.github>]
+//   node tools/generar.mjs [--datos assets/datos.json] [--salida assets] [--org <checkout de willedtech/.github>]
 //
+// Lee la copia del kit en brand/ (declarada en brand.lock.json y sincronizada con
+// tools/brand-sync.mjs de willedtech/brand) y el contenido de tools/config.mjs.
 // Escribe, en modo claro y oscuro:
-//   assets/banner-*.svg            cabecera del perfil personal
-//   assets/familia-*.svg           los productos de la familia WillEdTech
-//   <org>/profile/assets/banner-*.svg y familia-*.svg   lo mismo para la organización
+//   banner-*.svg      cabecera con nombre, rol y chips
+//   terminal-*.svg    "whoami" en una terminal
+//   panel-*.svg       cifras, actividad del último año y lenguajes   (necesita datos.json)
+//   stack-*.svg       herramientas por área
+//   proyecto-<n>-*.svg tarjetas de proyectos destacados
+//   familia-*.svg     los productos de la familia WillEdTech
 //
-// Todo el texto va convertido a trazos con los contornos de tools/fonts/*.json del kit,
-// porque GitHub muestra los SVG como imagen y no carga fuentes externas. Los logos y
-// monogramas se insertan tal cual, sin redibujarlos.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+// El texto va convertido a trazos con los contornos de brand/fonts, porque GitHub muestra
+// los SVG como imagen y no carga fuentes externas. La terminal usa la pila monoespaciada del
+// sistema, que es el token `mono` de la marca. Logos, monogramas e iconos van tal cual.
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PERSONA, TERMINAL, STACK, DESTACADOS } from './config.mjs';
 
-const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? resolve(process.argv[i + 1]) : null; };
-const BRAND = arg('--brand');
-const ORG = arg('--org');
-if (!BRAND) { console.error('Falta --brand <ruta al checkout de willedtech/brand>'); process.exit(1); }
 const AQUI = join(dirname(fileURLToPath(import.meta.url)), '..');
+const arg = (n, def) => { const i = process.argv.indexOf(n); return i > 0 ? resolve(process.argv[i + 1]) : def; };
+const SALIDA = arg('--salida', join(AQUI, 'assets'));
+const DATOS = arg('--datos', join(AQUI, 'assets/datos.json'));
+const ORG = arg('--org', null);
+const BRAND = join(AQUI, 'brand');
 const leer = (p) => readFileSync(join(BRAND, p), 'utf8');
 const version = leer('VERSION').trim();
+const datos = existsSync(DATOS) ? JSON.parse(readFileSync(DATOS, 'utf8')) : null;
 
 // ── Tokens (tokens/tailwind.config.js) ─────────────────────────────────────
 const v = { 50: '#F4F7FD', 100: '#E6EBFA', 200: '#CAD5F3', 300: '#A7B6E7', 400: '#7E90D6', 500: '#5464BF', 600: '#4550A9', 700: '#363B93', 800: '#2A2C73', 900: '#1E1E54', 950: '#121137' };
-const Y = '#F2E205', O = '#F27405', WH = '#FFFFFF', K = 0.3706;
+const Y = '#F2E205', O = '#F27405', WH = '#FFFFFF', K = 0.3706, GR = '#B3B3B3';
 const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)'; // --wt-ease-out
+const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"; // token mono
 const r = (n) => Math.round(n * 10) / 10;
 
 const MODO = {
-  oscuro: { bg: v[950], tinta: WH, suave: v[200], tenue: v[300], cristal: v[300], cristalA: 0.14, canto: 0.18, grano: 0.22,
-    tarjeta: 'rgba(255,255,255,0.04)', borde: 'rgba(255,255,255,0.14)' },
-  claro: { bg: v[50], tinta: v[950], suave: v[800], tenue: v[600], cristal: WH, cristalA: 0.5, canto: 0.55, grano: 0.14, sombra: true, bordeVidrio: v[300],
-    tarjeta: WH, borde: v[200] },
+  oscuro: { bg: v[950], tinta: WH, suave: v[200], tenue: v[300], acento: v[300], cristal: v[300], cristalA: 0.14, canto: 0.18, grano: 0.22,
+    tarjeta: 'rgba(255,255,255,0.04)', borde: 'rgba(255,255,255,0.14)', vacio: 'rgba(255,255,255,0.06)',
+    escala: [v[800], v[600], v[400], v[200]], chip: 'rgba(255,255,255,0.06)' },
+  claro: { bg: v[50], tinta: v[950], suave: v[800], tenue: v[600], acento: v[500], cristal: WH, cristalA: 0.5, canto: 0.55, grano: 0.14, sombra: true, bordeVidrio: v[300],
+    tarjeta: WH, borde: v[200], vacio: v[100], escala: [v[200], v[400], v[600], v[800]], chip: WH },
 };
 
 // ── Texto en trazos ────────────────────────────────────────────────────────
 const FUENTE = {
-  titulo: JSON.parse(leer('tools/fonts/merriweather-sans-800.json')),
-  texto: JSON.parse(leer('tools/fonts/atkinson-hyperlegible-700.json')),
+  titulo: JSON.parse(leer('fonts/merriweather-sans-800.json')),
+  texto: JSON.parse(leer('fonts/atkinson-hyperlegible-700.json')),
 };
+const limpiar = (s, f) => [...s].filter((c) => FUENTE[f].glifos[c]).join('');
 function medir(s, f, size, track = 0) {
   const F = FUENTE[f]; let x = 0;
   for (let i = 0; i < s.length; i++) {
-    const g = F.glifos[s[i]]; if (!g) throw new Error(`"${s[i]}" no está en la fuente ${f}`);
+    const g = F.glifos[s[i]];
     x += g.a + (F.kern[s[i] + (s[i + 1] ?? '')] ?? 0) + (i < s.length - 1 ? track * F.upm : 0);
   }
   return (x * size) / F.upm;
@@ -66,29 +77,50 @@ function trazar(s, f, size, x, y, track = 0) {
   }
   return d;
 }
-const texto = (s, f, size, x, y, color, track = 0) => `<path fill="${color}" d="${trazar(s, f, size, x, y, track)}"/>`;
-const titulo = (s, size, x, y, color) => texto(s, 'titulo', size, x, y, color, -0.02); // Merriweather Sans 800, −0,02em
+function texto(s, f, size, x, y, color, { track = 0, ancla = 'inicio' } = {}) {
+  s = limpiar(s, f);
+  const w = medir(s, f, size, track);
+  const x0 = ancla === 'fin' ? x - w : ancla === 'centro' ? x - w / 2 : x;
+  return `<path fill="${color}" d="${trazar(s, f, size, x0, y, track)}"/>`;
+}
+const titulo = (s, size, x, y, color, o = {}) => texto(s, 'titulo', size, x, y, color, { track: -0.02, ...o }); // Merriweather Sans 800, −0,02em
 function partir(s, f, size, ancho) {
   const lineas = []; let actual = '';
-  for (const p of s.split(/ (?!\d)/)) { // no parte antes de una cifra (LTI 1.3)
+  for (const p of limpiar(s, f).split(/ (?!\d)/)) { // no parte antes de una cifra (LTI 1.3)
     const prueba = actual ? actual + ' ' + p : p;
     if (actual && medir(prueba, f, size) > ancho) { lineas.push(actual); actual = p; } else actual = prueba;
   }
   if (actual) lineas.push(actual);
   return lineas;
 }
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const cifra = (n) => n >= 10000 ? `${r(n / 1000)} mil` : n.toLocaleString('es-CO');
 
-// ── Logos tal cual ─────────────────────────────────────────────────────────
-/** Inserta un SVG oficial en (x, y) con la altura dada; currentColor toma `color`. */
-function logo(ruta, x, y, alto, color) {
+// ── Logos, monogramas e iconos tal cual ────────────────────────────────────
+function insertar(ruta, x, y, alto, color) {
   const src = leer(ruta);
   const [, , vw, vh] = src.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
   const cuerpo = src.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
-  return { ancho: (vw * alto) / vh, svg: `<g style="color:${color}"><svg x="${r(x)}" y="${r(y)}" width="${r((vw * alto) / vh)}" height="${alto}" viewBox="0 0 ${vw} ${vh}">${cuerpo}</svg></g>` };
+  const ancho = (vw * alto) / vh;
+  return { ancho, svg: `<g style="color:${color}"><svg x="${r(x)}" y="${r(y)}" width="${r(ancho)}" height="${alto}" viewBox="0 0 ${vw} ${vh}" fill="currentColor">${cuerpo}</svg></g>` };
 }
+const icono = (n, x, y, t, c) => insertar(`icons/${n}.svg`, x, y, t, c).svg;
+const marca = (n, x, y, t, c) => insertar(`products/${n}-marca.svg`, x, y, t, c).svg;
+
+/** Rectángulo con radios asimétricos 1:3 (token `rounded-asym`: 1rem 3rem 1rem 3rem). */
+const asim = (x, y, w, h, a = 12, b = 36) =>
+  `M${r(x + a)} ${r(y)}H${r(x + w - b)}A${b} ${b} 0 0 1 ${r(x + w)} ${r(y + b)}V${r(y + h - a)}A${a} ${a} 0 0 1 ${r(x + w - a)} ${r(y + h)}H${r(x + b)}A${b} ${b} 0 0 1 ${r(x)} ${r(y + h - b)}V${r(y + a)}A${a} ${a} 0 0 1 ${r(x + a)} ${r(y)}Z`;
+const tarjeta = (M, x, y, w, h) => `<path fill="${M.tarjeta}" stroke="${M.borde}" stroke-width="1.5" d="${asim(x + 0.75, y + 0.75, w - 1.5, h - 1.5)}"/>`;
+const fondoPlano = (M, w, h) => `<path fill="${M.bg}" d="${asim(0, 0, w, h, 16, 48)}"/>`;
+
+// Movimiento A (BRAND.md §8): aparición única; solo transform y opacidad; respeta movimiento reducido.
+const ENTRADA = `<style>@media (prefers-reduced-motion: no-preference){.pilar{animation:sube 700ms ${EASE} both}.p1{animation-delay:120ms}.p2{animation-delay:240ms}.entra{animation:entra 600ms ${EASE} 200ms both}.barra{transform-box:fill-box;transform-origin:left;animation:crece 700ms ${EASE} 300ms both}}@keyframes sube{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}@keyframes entra{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}@keyframes crece{from{transform:scaleX(0)}to{transform:none}}</style>`;
+
+const envolver = (W, H, etiqueta, defs, cuerpo) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(etiqueta)}">\n<!-- Generado por tools/generar.mjs con WillEdTech Brand ${version}. No se edita a mano. -->\n<defs>${defs}</defs>\n${cuerpo}\n</svg>\n`;
 
 // ── Fondo "Luz y vidrio" (BRAND.md §12), adaptado a una cabecera ────────────
-function fondo(W, H, m, { animar = true } = {}) {
+function fondoVidrio(W, H, m) {
   const M = MODO[m], d = m === 'oscuro', defs = [], capas = [];
   const luz = (id, cx, cy, rx, ry, color, a) => {
     defs.push(`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(${cx} ${cy}) scale(${rx} ${ry}) translate(${-cx} ${-cy})"><stop offset="0" stop-color="${color}" stop-opacity="${a}"/><stop offset=".45" stop-color="${color}" stop-opacity="${r(a * 0.45)}"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`);
@@ -100,7 +132,7 @@ function fondo(W, H, m, { animar = true } = {}) {
   luz('ly', W - 40, H + 60, 340, 220, Y, 0.22);
   if (M.sombra) defs.push(`<filter id="sombra" x="-30%" y="-10%" width="160%" height="130%"><feDropShadow dx="-10" dy="14" stdDeviation="16" flood-color="${v[600]}" flood-opacity=".22"/></filter>`);
   // Tres pilares de vidrio a la derecha, de menor a mayor, con el techo en el corte de 20,3°.
-  const PW = 150, PG = 38, c = H + 0.3706 * (W - 3 * PW - 2 * PG - 60) - 90, x0 = W - 3 * PW - 2 * PG - 60;
+  const PW = 150, PG = 38, x0 = W - 3 * PW - 2 * PG - 60, c = H + K * x0 - 90;
   [0, 1, 2].forEach((i) => {
     const x = x0 + i * (PW + PG), w = i === 2 ? W + 20 - x : PW, y0 = c - K * x, y1 = c - K * (x + w), base = H + 20;
     const a = M.cristalA + i * 0.05;
@@ -110,48 +142,146 @@ function fondo(W, H, m, { animar = true } = {}) {
   });
   defs.push(`<filter id="grano" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1 0"/></filter>`);
   capas.push(`<rect width="${W}" height="${H}" filter="url(#grano)" opacity="${M.grano}" style="mix-blend-mode:overlay"/>`);
-  // Movimiento A (BRAND.md §8): los pilares suben escalonados una sola vez. Solo transform y opacidad.
-  const estilo = animar ? `<style>@media (prefers-reduced-motion: no-preference){.pilar{animation:sube 700ms ${EASE} both}.p1{animation-delay:120ms}.p2{animation-delay:240ms}.entra{animation:entra 600ms ${EASE} 200ms both}}@keyframes sube{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}@keyframes entra{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}</style>` : '';
-  return { defs: estilo + defs.join(''), capas: `<rect width="${W}" height="${H}" fill="${M.bg}"/>` + capas.join('') };
+  return { defs: ENTRADA + defs.join(''), capas: `<path fill="${M.bg}" d="${asim(0, 0, W, H, 16, 48)}"/>` + capas.join('') };
 }
 
-const envolver = (W, H, etiqueta, defs, cuerpo) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${etiqueta}">\n<!-- Generado por tools/generar.mjs con WillEdTech Brand ${version}. No se edita a mano. -->\n<defs>${defs}</defs>\n${cuerpo}\n</svg>\n`;
+const W = 1600, X = 88;
+// Puntos de color de los chips: el canon de la marca (violeta, amarillo, naranja), solo como relleno.
+const PUNTOS = [v[500], Y, O];
 
-// ── Cabeceras ──────────────────────────────────────────────────────────────
-const W = 1600, H = 420, X = 88;
+function chips(M, lista, x, y, size = 22, puntos = PUNTOS) {
+  let cx = x; const o = [];
+  lista.forEach((t, i) => {
+    const w = medir(limpiar(t, 'texto'), 'texto', size) + 64, h = size + 26;
+    o.push(`<rect x="${r(cx)}" y="${y}" width="${r(w)}" height="${h}" rx="${h / 2}" fill="${M.chip}" stroke="${M.borde}" stroke-width="1.5"/>`);
+    o.push(`<circle cx="${r(cx + 24)}" cy="${y + h / 2}" r="6" fill="${puntos[i % puntos.length]}"${puntos[i % puntos.length] === Y ? ` stroke="${M.tinta}" stroke-width="1.5"` : ''}/>`);
+    o.push(texto(t, 'texto', size, cx + 40, y + h / 2 + size * 0.36, M.suave));
+    cx += w + 14;
+  });
+  return o.join('');
+}
 
+// ── 1. Cabeceras ───────────────────────────────────────────────────────────
 function bannerPersonal(m) {
-  const M = MODO[m], f = fondo(W, H, m);
-  const marca = logo('logo/willedtech-horizontal.svg', X, 64, 40, M.tinta);
-  const cuerpo = [
-    f.capas,
-    `<g class="entra">`,
-    marca.svg,
-    titulo('William Herrera', 92, X - 4, 222, M.tinta),
-    texto('Docente de tecnología. Construyo herramientas para enseñar y aprender.', 'texto', 30, X, 284, M.suave),
-    texto('Colombia · Moodle · LTI 1.3 · Reveal.js · IoT · IA aplicada al aula', 'texto', 22, X, 338, M.tenue),
-    `</g>`,
-  ].join('');
-  return envolver(W, H, 'William Herrera · Docente de tecnología · WillEdTech', f.defs, cuerpo);
+  const M = MODO[m], H = 440, f = fondoVidrio(W, H, m);
+  return envolver(W, H, `${PERSONA.nombre} · ${PERSONA.rol}`, f.defs, f.capas + `<g class="entra">` +
+    insertar('logo/willedtech-horizontal.svg', X, 64, 40, M.tinta).svg +
+    titulo(PERSONA.nombre, 92, X - 4, 222, M.tinta) +
+    texto(PERSONA.rol, 'texto', 30, X, 284, M.suave) +
+    chips(M, PERSONA.chips, X, 324) + `</g>`);
 }
-
 function bannerOrg(m) {
-  const M = MODO[m], f = fondo(W, H, m);
-  const marca = logo('logo/willedtech-horizontal-lema.svg', X, 64, 92, M.tinta);
-  const cuerpo = [
-    f.capas,
-    `<g class="entra">`,
-    marca.svg,
-    titulo('Tecnología educativa que se', 58, X - 3, 262, M.tinta),
-    titulo('construye en vivo', 58, X - 3, 330, M.tinta),
-    texto('Plataformas, recursos y talleres abiertos para docentes y estudiantes', 'texto', 24, X, 380, M.tenue),
-    `</g>`,
-  ].join('');
-  return envolver(W, H, 'WillEdTech · Tecnología educativa que se construye en vivo', f.defs, cuerpo);
+  const M = MODO[m], H = 420, f = fondoVidrio(W, H, m);
+  return envolver(W, H, 'WillEdTech · Tecnología educativa que se construye en vivo', f.defs, f.capas + `<g class="entra">` +
+    insertar('logo/willedtech-horizontal-lema.svg', X, 64, 92, M.tinta).svg +
+    titulo('Tecnología educativa que se', 58, X - 3, 262, M.tinta) +
+    titulo('construye en vivo', 58, X - 3, 330, M.tinta) +
+    texto('Plataformas, recursos y talleres abiertos para docentes y estudiantes', 'texto', 24, X, 380, M.tenue) + `</g>`);
 }
 
-// ── Familia de productos (BRAND.md §2) ─────────────────────────────────────
+// ── 2. Terminal ────────────────────────────────────────────────────────────
+function terminal(m) {
+  const M = MODO[m], LH = 40, barra = 64, pad = 40;
+  const lineas = TERMINAL.reduce((n, [, sal]) => n + 1 + sal.length + 0.5, 0);
+  const H = Math.ceil(barra + pad * 2 + lineas * LH + LH);
+  const o = [fondoPlano(M, W, H), `<path fill="${M.chip}" d="M0 ${barra}H${W}"/><path stroke="${M.borde}" stroke-width="1.5" d="M0 ${barra}H${W}"/>`,
+    icono('terminal', 32, 16, 32, M.acento), texto('william@willedtech: ~', 'texto', 22, 78, 40, M.tenue)];
+  const t = (s, x, y, c, peso = 400) => `<text x="${x}" y="${y}" fill="${c}" font-family="${MONO}" font-size="26" font-weight="${peso}" xml:space="preserve">${esc(s)}</text>`;
+  let y = barra + pad + 26;
+  for (const [cmd, sal] of TERMINAL) {
+    o.push(t('$', X - 40, y, M.acento, 700), t(cmd, X - 8, y, M.tinta, 700));
+    y += LH;
+    for (const s of sal) { o.push(t(s, X - 8, y, M.suave)); y += LH; }
+    y += LH / 2;
+  }
+  o.push(t('$', X - 40, y, M.acento, 700), `<rect x="${X - 6}" y="${y - 24}" width="14" height="30" fill="${Y}"/>`);
+  const alt = TERMINAL.map(([c, s]) => `$ ${c}: ${s.join('; ')}`).join(' · ');
+  return envolver(W, H, alt, '', o.join(''));
+}
+
+// ── 3. Panel con datos reales ──────────────────────────────────────────────
+function panel(m) {
+  const M = MODO[m], d = datos, pad = 28, gap = 20;
+  const cifras = [
+    ['code', d.repos, 'Repositorios públicos'],
+    ['star', d.estrellas, 'Estrellas recibidas'],
+    ['trend-up', d.contribuciones, 'Contribuciones en el año'],
+    ['users', d.seguidores, 'Personas que me siguen'],
+  ];
+  const cw = (W - 2 * pad - 3 * gap) / 4, chH = 170, o = [];
+  cifras.forEach(([ic, n, et], i) => {
+    const x = pad + i * (cw + gap), y = pad;
+    o.push(tarjeta(M, x, y, cw, chH), icono(ic, x + 28, y + 28, 40, M.acento),
+      titulo(cifra(n), 56, x + 28, y + 128, M.tinta), texto(et, 'texto', 20, x + 28, y + 156, M.tenue));
+  });
+  // Actividad: 53 semanas × 7 días.
+  const ay = pad + chH + gap, aw = 1000, ah = 300;
+  o.push(tarjeta(M, pad, ay, aw, ah), icono('calendar', pad + 28, ay + 26, 32, M.acento), texto('Actividad del último año', 'texto', 24, pad + 72, ay + 51, M.tinta));
+  const semanas = d.semanas.slice(-53), celda = 15, paso = 17.4, gx = pad + 28 + 0, gy = ay + 104;
+  const max = Math.max(1, ...semanas.flat().map(([, n]) => n));
+  const nivel = (n) => n === 0 ? -1 : Math.min(3, Math.floor((n / max) * 4 * 0.999));
+  const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  let mesPrevio = -1;
+  semanas.forEach((sem, i) => {
+    sem.forEach(([fecha, n]) => {
+      const dia = new Date(fecha + 'T00:00:00Z').getUTCDay(), l = nivel(n);
+      o.push(`<rect x="${r(gx + i * paso)}" y="${r(gy + dia * paso)}" width="${celda}" height="${celda}" rx="3" fill="${l < 0 ? M.vacio : M.escala[l]}"/>`);
+    });
+    const mes = new Date(sem[0][0] + 'T00:00:00Z').getUTCMonth();
+    if (mes !== mesPrevio && i < 51) { o.push(texto(meses[mes], 'texto', 16, gx + i * paso, gy - 14, M.tenue)); mesPrevio = mes; }
+  });
+  const ly = gy + 7 * paso + 40;
+  o.push(texto('Menos', 'texto', 16, gx, ly, M.tenue));
+  [M.vacio, ...M.escala].forEach((c, i) => o.push(`<rect x="${gx + 58 + i * 20}" y="${ly - 14}" width="15" height="15" rx="3" fill="${c}"/>`));
+  o.push(texto('Más', 'texto', 16, gx + 166, ly, M.tenue));
+  // Lenguajes.
+  const lx = pad + aw + gap, lw = W - pad - lx, colores = [v[500], O, Y, v[300], v[700], GR];
+  o.push(tarjeta(M, lx, ay, lw, ah), icono('code', lx + 28, ay + 26, 32, M.acento), texto('Lenguajes en mis repos', 'texto', 24, lx + 72, ay + 51, M.tinta));
+  d.lenguajes.slice(0, 6).forEach((l, i) => {
+    const y = ay + 96 + i * 32, bx = lx + 200, bw = lw - 200 - 100;
+    o.push(texto(l.nombre, 'texto', 19, lx + 28, y + 13, M.suave),
+      `<rect x="${bx}" y="${y}" width="${bw}" height="14" rx="7" fill="${M.vacio}"/>`,
+      `<rect class="barra" x="${bx}" y="${y}" width="${r(Math.max(6, (bw * l.pct) / 100))}" height="14" rx="7" fill="${colores[i]}"${colores[i] === Y ? ` stroke="${M.tinta}" stroke-width="1"` : ''}/>`,
+      texto(`${r(l.pct)} %`.replace('.', ','), 'texto', 18, lx + lw - 28, y + 13, M.tenue, { ancla: 'fin' }));
+  });
+  const H = ay + ah + 56;
+  o.push(texto(`Datos públicos de GitHub · actualizado el ${d.actualizado}`, 'texto', 17, W - pad, H - 20, M.tenue, { ancla: 'fin' }));
+  const alt = `${d.repos} repositorios públicos, ${d.estrellas} estrellas, ${d.contribuciones} contribuciones en el último año y ${d.seguidores} seguidores. Lenguajes: ${d.lenguajes.map((l) => `${l.nombre} ${Math.round(l.pct)} %`).join(', ')}.`;
+  return envolver(W, H, alt, ENTRADA, fondoPlano(M, W, H) + o.join(''));
+}
+
+// ── 4. Herramientas ────────────────────────────────────────────────────────
+function stack(m) {
+  const M = MODO[m], pad = 36, fila = 64, o = [];
+  const H = pad * 2 + STACK.length * fila - 12;
+  STACK.forEach(([area, items], i) => {
+    const y = pad + i * fila;
+    o.push(texto(area, 'texto', 22, pad + 8, y + 33, M.tenue));
+    o.push(chips(M, items, pad + 230, y, 22, [M.acento]));
+  });
+  const alt = STACK.map(([a, it]) => `${a}: ${it.join(', ')}`).join('. ');
+  return envolver(W, H, alt, '', fondoPlano(M, W, H) + o.join(''));
+}
+
+// ── 5. Proyectos destacados ────────────────────────────────────────────────
+const PW = 780, PH = 250;
+function proyecto(p, m) {
+  const M = MODO[m], o = [fondoPlano(M, PW, PH)];
+  o.push(p.marca ? marca(p.marca, 32, 32, 48, M.tinta) : icono(p.icono || 'code', 28, 28, 56, M.acento));
+  let size = 28; while (medir(limpiar(p.titulo, 'titulo'), 'titulo', size) > PW - 140) size -= 1;
+  o.push(titulo(p.titulo, size, 104, 66, M.tinta));
+  o.push(texto(p.repo, 'texto', 18, 104, 94, M.tenue));
+  partir(p.texto, 'texto', 21, PW - 64).slice(0, 2).forEach((l, i) => o.push(texto(l, 'texto', 21, 32, 148 + i * 30, M.suave)));
+  const info = datos?.destacados?.find((x) => x.repo === p.repo);
+  if (info) {
+    let x = 32; const y = PH - 30;
+    if (info.lenguaje) { o.push(`<circle cx="${x + 7}" cy="${y - 7}" r="7" fill="${v[500]}"/>`, texto(info.lenguaje, 'texto', 18, x + 22, y, M.tenue)); x += 40 + medir(limpiar(info.lenguaje, 'texto'), 'texto', 18); }
+    o.push(icono('star', x, y - 20, 22, M.acento), texto(cifra(info.estrellas), 'texto', 18, x + 28, y, M.tenue));
+  }
+  return envolver(PW, PH, `${p.titulo}: ${p.texto}`, '', o.join(''));
+}
+
+// ── 6. Familia de productos (BRAND.md §2) ──────────────────────────────────
 const PRODUCTOS = [
   ['learning', 'WillEdTech Learning', 'Aprendizaje en tu LMS · LTI 1.3'],
   ['campus', 'WillEdTech Campus', 'Tu aula virtual'],
@@ -164,34 +294,31 @@ const PRODUCTOS = [
   ['openproject', 'OpenProject by WillEdTech', 'Planea y sigue tus proyectos'],
   ['iot', 'IoT by WillEdTech', 'Sensores y datos en tiempo real'],
 ];
-
-/** Rectángulo con radios asimétricos 1:3 (token `rounded-asym`: 1rem 3rem 1rem 3rem). */
-const asim = (x, y, w, h, a = 12, b = 36) =>
-  `M${x + a} ${y}H${x + w - b}A${b} ${b} 0 0 1 ${x + w} ${y + b}V${y + h - a}A${a} ${a} 0 0 1 ${x + w - a} ${y + h}H${x + b}A${b} ${b} 0 0 1 ${x} ${y + h - b}V${y + a}A${a} ${a} 0 0 1 ${x + a} ${y}Z`;
-
 function familia(m) {
   const M = MODO[m], cols = 5, gap = 20, pad = 28, cw = (W - 2 * pad - (cols - 1) * gap) / cols, ch = 230;
   const filas = Math.ceil(PRODUCTOS.length / cols), FH = filas * ch + (filas - 1) * gap + 2 * pad;
-  const piezas = [`<path fill="${M.bg}" d="${asim(0, 0, W, FH, 16, 48)}"/>`];
+  const o = [fondoPlano(M, W, FH)];
   PRODUCTOS.forEach(([slug, nombre, desc], i) => {
     const x = pad + (i % cols) * (cw + gap), y = pad + Math.floor(i / cols) * (ch + gap), ix = x + 28;
-    piezas.push(`<path fill="${M.tarjeta}" stroke="${M.borde}" stroke-width="1.5" d="${asim(x + 0.75, y + 0.75, cw - 1.5, ch - 1.5)}"/>`);
-    piezas.push(logo(`products/${slug}/${slug}-marca.svg`, ix, y + 28, 64, M.tinta).svg);
+    o.push(tarjeta(M, x, y, cw, ch), marca(slug, ix, y + 28, 64, M.tinta));
     let size = 22; while (medir(nombre, 'texto', size) > cw - 56) size -= 0.5;
-    piezas.push(texto(nombre, 'texto', size, ix, y + 136, M.tinta));
-    partir(desc, 'texto', 18, cw - 56).forEach((l, j) => piezas.push(texto(l, 'texto', 18, ix, y + 170 + j * 24, M.tenue)));
+    o.push(texto(nombre, 'texto', size, ix, y + 136, M.tinta));
+    partir(desc, 'texto', 18, cw - 56).forEach((l, j) => o.push(texto(l, 'texto', 18, ix, y + 170 + j * 24, M.tenue)));
   });
-  const alt = 'Familia WillEdTech: ' + PRODUCTOS.map(([, n, d]) => `${n} (${d})`).join(', ');
-  return envolver(W, FH, alt, '', piezas.join(''));
+  return envolver(W, FH, 'Familia WillEdTech: ' + PRODUCTOS.map(([, n, d]) => `${n} (${d})`).join(', '), '', o.join(''));
 }
 
 // ── Escritura ──────────────────────────────────────────────────────────────
+const ambos = (fn, base) => Object.fromEntries(['claro', 'oscuro'].map((m) => [`${base}-${m}.svg`, fn(m)]));
 function escribir(dir, archivos) {
   mkdirSync(dir, { recursive: true });
   for (const [n, t] of Object.entries(archivos)) writeFileSync(join(dir, n), t);
   console.log(`${Object.keys(archivos).length} archivos en ${dir}`);
 }
-const ambos = (fn, base) => Object.fromEntries(['claro', 'oscuro'].map((m) => [`${base}-${m}.svg`, fn(m)]));
-
-escribir(join(AQUI, 'assets'), { ...ambos(bannerPersonal, 'banner'), ...ambos(familia, 'familia') });
+escribir(SALIDA, {
+  ...ambos(bannerPersonal, 'banner'), ...ambos(terminal, 'terminal'), ...ambos(stack, 'stack'), ...ambos(familia, 'familia'),
+  ...(datos ? ambos(panel, 'panel') : {}),
+  ...Object.assign({}, ...DESTACADOS.map((p, i) => ambos((m) => proyecto(p, m), `proyecto-${i + 1}`))),
+});
+if (!datos) console.log('Sin datos.json: no se generó el panel (lo genera la acción con tools/datos.mjs).');
 if (ORG) escribir(join(ORG, 'profile/assets'), { ...ambos(bannerOrg, 'banner'), ...ambos(familia, 'familia') });
