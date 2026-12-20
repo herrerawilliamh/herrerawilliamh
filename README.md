@@ -1,206 +1,65 @@
-<div align="center">
-  <img height="150" src="https://raw.githubusercontent.com/herrerawilliamh/herrerawilliamh/main/MERN_William_Humberto_Herrera_Rey.png"  />
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-oscuro.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-claro.svg">
+  <img alt="William Herrera · Docente de tecnología · WillEdTech" src="assets/banner-oscuro.svg" width="100%">
+</picture>
 
-###
+<p>
+  <a href="https://www.twitch.tv/herrerawilliamh"><img alt="Twitch" src="https://img.shields.io/badge/Twitch-en_vivo-5464BF?style=flat-square&logo=twitch&logoColor=white"></a>
+  <a href="https://www.youtube.com/@herrerawilliamh"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-5464BF?style=flat-square&logo=youtube&logoColor=white"></a>
+  <a href="https://www.linkedin.com/in/herrerawilliamh/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-5464BF?style=flat-square&logo=linkedin&logoColor=white"></a>
+  <a href="https://x.com/herrerawilliamh"><img alt="X" src="https://img.shields.io/badge/X-5464BF?style=flat-square&logo=x&logoColor=white"></a>
+  <a href="https://www.instagram.com/herrerawilliamh/"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-5464BF?style=flat-square&logo=instagram&logoColor=white"></a>
+  <a href="https://t.me/herrerawilliamh"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-5464BF?style=flat-square&logo=telegram&logoColor=white"></a>
+</p>
 
-<div align="center">
-  <a href="https://www.linkedin.com/in/herrerawilliamh/" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=LinkedIn&logo=linkedin&label=&color=0077B5&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="linkedin logo"  />
-  </a>
-  <a href="https://www.youtube.com/@herrerawilliamh/" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Youtube&logo=youtube&label=&color=FF0000&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="youtube logo"  />
-  </a>
-  <a href="https://twitter.com/herrerawilliamh" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Twitter&logo=twitter&label=&color=1DA1F2&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="twitter logo"  />
-  </a>
-  <a href="https://www.instagram.com/herrerawilliamh/" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Instagram&logo=instagram&label=&color=E4405F&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="instagram logo"  />
-  </a>
-  <a href="https://web.telegram.org/k/#@herrerawilliamh" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Telegram&logo=telegram&label=&color=2CA5E0&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="telegram logo"  />
-  </a>
-  <a href="https://www.twitch.tv/herrerawilliamh" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=Twitch&logo=twitch&label=&color=9146FF&logoColor=white&labelColor=&style=for-the-badge" height="25" alt="twitch logo"  />
-  </a>
-</div>
+Soy **William Herrera**, docente de tecnología en Colombia. Enseño programación, IoT, datos y desarrollo web, y construyo las herramientas que uso en clase: plataformas, editores de presentaciones y recursos interactivos que luego comparto con otros docentes bajo la marca **[WillEdTech](https://github.com/willedtech)**.
 
-###
+### En qué estoy ahora
 
-<div align="center">
-  <img src="https://visitor-badge.laobi.icu/badge?page_id=herrerawilliamh.herrerawilliamh&"  />
-</div>
+- **WillEdTech Forge**: un taller local donde el docente crea recursos interactivos y los envía a sus cursos.
+- **WillEdTech Campus**: el aula virtual en Moodle con la identidad de WillEdTech.
+- **WillEdTech Author**: presentaciones interactivas con Reveal.js, escritas en Markdown.
+- **IoT en el aula**: rutas de aprendizaje que van del sensor al tablero de datos.
 
-###
+### Proyectos públicos
 
-<h1 align="center">hey there 👋</h1>
+| Proyecto | Qué es |
+|---|---|
+| [`willedtech-forge`](https://github.com/herrerawilliamh/willedtech-forge) | Taller local de recursos para el docente. Empaqueta lo que creas y lo entrega a un curso de Author. |
+| [`moodle-theme_willedtech`](https://github.com/herrerawilliamh/moodle-theme_willedtech) | Tema hijo de Boost para Moodle 5.x que aplica la marca WillEdTech al aula. |
+| [`create-openclass-uniminuto-revealjs`](https://github.com/herrerawilliamh/create-openclass-uniminuto-revealjs) | Generador npm de cursos con Reveal.js: portal, semanas, actividades y guía del docente desde Markdown. |
+| [`ova-ecopulse9-iot`](https://github.com/herrerawilliamh/ova-ecopulse9-iot) | Objeto virtual de aprendizaje de IoT para grado noveno: del sensor al tablero. |
+| [`breaklab-uniminuto-virtual`](https://github.com/breaklab-uniminuto-virtual) | Laboratorio de aprendizaje con talleres, gemelos digitales y un catálogo de errores. |
+| [`colflux`](https://github.com/colflux) | Prototipo para modelar y visualizar inventarios de gases de efecto invernadero. |
 
-###
+### La familia WillEdTech
 
-<h3 align="left">👩‍💻  About Me</h3>
+<a href="https://github.com/willedtech">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/familia-oscuro.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/familia-claro.svg">
+    <img alt="Productos WillEdTech: Learning, Campus, Author, Interact, Forge, Platform Studio, Pad, LiveCodes, OpenProject e IoT" src="assets/familia-oscuro.svg" width="100%">
+  </picture>
+</a>
 
-###
+### Con qué trabajo
 
-<p align="left">I'm William Humberto Herrera Rey from Colombia<br><br>- 🔭 I’m working as Technology Teacher<br>- 📚 I'm currently learning FullStack Developer<br>- ⚡ In my free time I learning about Technology applied to Education</p>
+| Área | Herramientas |
+|---|---|
+| Educación | Moodle, LTI 1.3, Reveal.js, Markdown |
+| Web | JavaScript, TypeScript, Node.js, React, Vue, PHP, Tailwind CSS |
+| Datos e IA | Python, Jupyter, R, OpenCV, modelos de lenguaje aplicados al aula |
+| Hardware | ESP32, Arduino, Raspberry Pi, sensores |
+| Infraestructura | Linux, Docker, Nginx, Coolify, GitHub Actions |
 
-###
+### Aprende conmigo
 
-<h3 align="left">🛠 Language and tools</h3>
+Las clases se programan en vivo en [Twitch](https://www.twitch.tv/herrerawilliamh). Cada sesión deja un reto en [workshops](https://github.com/willedtech/workshops), las soluciones que sirven se vuelven recetas en [snippets](https://github.com/willedtech/snippets) y los errores interesantes se documentan en la [knowledge base](https://github.com/willedtech/knowledge-base).
 
-###
+<sub>Buscando transformar la educación · Explorando tecnologías innovadoras</sub>
 
-<div align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain-wordmark.svg" height="40" alt="firebase logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg" height="40" alt="amazonwebservices logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" height="40" alt="kubernetes logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-plain-wordmark.svg" height="40" alt="docker logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/yarn/yarn-original.svg" height="40" alt="yarn logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuetify/vuetify-original.svg" height="40" alt="vuetify logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" height="40" alt="vuejs logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" height="40" alt="vscode logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vim/vim-original.svg" height="40" alt="vim logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-original.svg" height="40" alt="wordpress logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ubuntu/ubuntu-plain.svg" height="40" alt="ubuntu logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/twitter/twitter-original.svg" height="40" alt="twitter logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/trello/trello-plain.svg" height="40" alt="trello logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original-wordmark.svg" height="40" alt="tailwindcss logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg" height="40" alt="sass logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rstudio/rstudio-original.svg" height="40" alt="rstudio logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" height="40" alt="react logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg" height="40" alt="redux logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg" height="40" alt="r logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/raspberrypi/raspberrypi-original.svg" height="40" alt="raspberrypi logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/qt/qt-original.svg" height="40" alt="qt logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" height="40" alt="python logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/putty/putty-original.svg" height="40" alt="putty logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/processing/processing-original.svg" height="40" alt="processing logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" height="40" alt="php logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg" height="40" alt="photoshop logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" height="40" alt="opencv logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg" height="40" alt="npm logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" height="40" alt="nodejs logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg" height="40" alt="nginx logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" height="40" alt="mysql logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/msdos/msdos-original.svg" height="40" alt="msdos logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/moodle/moodle-original.svg" height="40" alt="moodle logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" height="40" alt="mongodb logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/matlab/matlab-original.svg" height="40" alt="matlab logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/markdown/markdown-original.svg" height="40" alt="markdown logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" height="40" alt="linux logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" height="40" alt="linkedin logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/latex/latex-original.svg" height="40" alt="latex logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/labview/labview-original.svg" height="40" alt="labview logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" height="40" alt="jupyter logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/julia/julia-original.svg" height="40" alt="julia logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-line.svg" height="40" alt="jenkins logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="40" alt="javascript logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/inkscape/inkscape-original.svg" height="40" alt="inkscape logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-plain.svg" height="40" alt="illustrator logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hugo/hugo-original.svg" height="40" alt="hugo logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="40" alt="html5 logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/heroku/heroku-original.svg" height="40" alt="heroku logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" height="40" alt="googlecloud logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" height="40" alt="google logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitlab/gitlab-original.svg" height="40" alt="gitlab logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gimp/gimp-original.svg" height="40" alt="gimp logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitter/gitter-plain.svg" height="40" alt="gitter logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firefox/firefox-original.svg" height="40" alt="firefox logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/filezilla/filezilla-plain.svg" height="40" alt="filezilla logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" height="40" alt="figma logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/facebook/facebook-original.svg" height="40" alt="facebook logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/elixir/elixir-original.svg" height="40" alt="elixir logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/electron/electron-original.svg" height="40" alt="electron logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/drupal/drupal-original.svg" height="40" alt="drupal logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/digitalocean/digitalocean-original.svg" height="40" alt="digitalocean logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/devicon/devicon-original.svg" height="40" alt="devicon logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="40" alt="css3 logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chrome/chrome-original.svg" height="40" alt="chrome logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" height="40" alt="canva logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/blender/blender-original.svg" height="40" alt="blender logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" height="40" alt="bootstrap logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bitbucket/bitbucket-original.svg" height="40" alt="bitbucket logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" height="40" alt="arduino logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" height="40" alt="azure logo"  />
-</div>
-
-###
-
-<h3 align="left">🔥   My Stats :</h3>
-
-###
-
-<div align="center">
-  <img src="https://streak-stats.demolab.com?user=herrerawilliamh&locale=en&mode=daily&theme=dark&hide_border=false&border_radius=5&order=3" height="220" alt="streak graph"  />
-</div>
-
-###
+<!--
+Las imágenes de assets/ se generan con el kit de marca WillEdTech:
+  node tools/generar.mjs --brand <checkout de willedtech/brand> --org <checkout de willedtech/.github>
+-->
