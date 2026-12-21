@@ -23,12 +23,12 @@
 
 **Actividad reciente**
 
-- **20 dic** · Abrí [#1](undefined) en [.github](https://github.com/willedtech/.github)
-- **20 dic** · Abrí [#1](undefined) en [herrerawilliamh](https://github.com/herrerawilliamh/herrerawilliamh)
-- **18 dic** · Cambios en [willedtech-forge](https://github.com/herrerawilliamh/willedtech-forge)
-- **4 dic** · Cambios en [breaklab-inventario](https://github.com/breaklab-uniminuto-virtual/breaklab-inventario)
-- **2 dic** · Cambios en [curso-desarrollo-de-software-orientado-a-la-web](https://github.com/herrerawilliamh/curso-desarrollo-de-software-orientado-a-la-web)
-- **27 nov** · Cambios en [moodle-theme_willedtech](https://github.com/herrerawilliamh/moodle-theme_willedtech)
+- **20 dic** · Abrí [#1 Renueva la portada de la organización con la marca WillEdTech](https://github.com/willedtech/.github/pull/1) en [.github](https://github.com/willedtech/.github)
+- **20 dic** · Abrí [#1 Perfil tipo panel con la marca WillEdTech y datos reales](https://github.com/herrerawilliamh/herrerawilliamh/pull/1) en [herrerawilliamh](https://github.com/herrerawilliamh/herrerawilliamh)
+- **18 dic** · 1 commit en [willedtech-forge](https://github.com/herrerawilliamh/willedtech-forge)
+- **4 dic** · 1 commit en [breaklab-inventario](https://github.com/breaklab-uniminuto-virtual/breaklab-inventario)
+- **2 dic** · 1 commit en [curso-desarrollo-de-software-orientado-a-la-web](https://github.com/herrerawilliamh/curso-desarrollo-de-software-orientado-a-la-web)
+- **27 nov** · 1 commit en [moodle-theme_willedtech](https://github.com/herrerawilliamh/moodle-theme_willedtech)
 
 </td><td valign="top">
 
