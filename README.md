@@ -23,8 +23,8 @@
 
 **Actividad reciente**
 
-- **20 dic** · Abrí [#1 ](undefined) en [.github](https://github.com/willedtech/.github)
-- **20 dic** · Abrí [#1 ](undefined) en [herrerawilliamh](https://github.com/herrerawilliamh/herrerawilliamh)
+- **20 dic** · Abrí [#1](undefined) en [.github](https://github.com/willedtech/.github)
+- **20 dic** · Abrí [#1](undefined) en [herrerawilliamh](https://github.com/herrerawilliamh/herrerawilliamh)
 - **18 dic** · Cambios en [willedtech-forge](https://github.com/herrerawilliamh/willedtech-forge)
 - **4 dic** · Cambios en [breaklab-inventario](https://github.com/breaklab-uniminuto-virtual/breaklab-inventario)
 - **2 dic** · Cambios en [curso-desarrollo-de-software-orientado-a-la-web](https://github.com/herrerawilliamh/curso-desarrollo-de-software-orientado-a-la-web)
