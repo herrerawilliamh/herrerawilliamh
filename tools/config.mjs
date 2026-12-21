@@ -1,10 +1,21 @@
 // Contenido editable del perfil. Cambia aquí los textos y vuelve a generar las imágenes.
 // Los textos solo pueden usar letras latinas, tildes, ñ y signos comunes: van convertidos a trazos.
 
-export const PERSONA = {
-  nombre: 'William Herrera',
-  rol: 'Docente de tecnología. Construyo herramientas para enseñar y aprender.',
+// Cuenta que muestra el perfil y dónde quedan las imágenes y el README que se actualiza.
+export const PERFIL = {
+  tipo: 'persona', // 'persona' u 'org'
+  cuenta: 'herrerawilliamh',
+  salida: 'assets',
+  readme: 'README.md',
+  prompt: 'william@willedtech: ~',
+};
+
+export const BANNER = {
+  logo: 'logo/willedtech-horizontal.svg', logoAlto: 40, alto: 440,
+  titulo: ['William Herrera'], tam: 92,
+  subtitulo: 'Docente de tecnología. Construyo herramientas para enseñar y aprender.', tamSub: 30,
   chips: ['Código abierto', 'Clases en vivo', 'IoT', 'IA en el aula'],
+  y: { titulo: 222, sub: 284, chips: 324 },
 };
 
 // Tarjeta de terminal: cada entrada es un comando y sus líneas de salida.

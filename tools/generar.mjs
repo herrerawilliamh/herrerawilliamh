@@ -1,16 +1,18 @@
 // Genera las imágenes del perfil de GitHub con el kit de marca WillEdTech (BRAND.md).
 //
-//   node tools/generar.mjs [--datos assets/datos.json] [--salida assets] [--org <checkout de willedtech/.github>]
+//   node tools/generar.mjs [--datos <ruta a datos.json>]
 //
+// Sirve para un perfil personal o para una organización: lo decide PERFIL en tools/config.mjs.
 // Lee la copia del kit en brand/ (declarada en brand.lock.json y sincronizada con
 // tools/brand-sync.mjs de willedtech/brand) y el contenido de tools/config.mjs.
-// Escribe, en modo claro y oscuro:
+// Escribe en PERFIL.salida, en modo claro y oscuro (GitHub muestra el del modo del sistema):
 //   banner-*.svg      cabecera con nombre, rol y chips
 //   terminal-*.svg    "whoami" en una terminal
 //   panel-*.svg       cifras, actividad del último año y lenguajes   (necesita datos.json)
 //   stack-*.svg       herramientas por área
 //   proyecto-<n>-*.svg tarjetas de proyectos destacados
 //   familia-*.svg     los productos de la familia WillEdTech
+// y reescribe la sección de actividad del README entre <!-- ACTIVIDAD:INICIO --> y <!-- ACTIVIDAD:FIN -->.
 //
 // El texto va convertido a trazos con los contornos de brand/fonts, porque GitHub muestra
 // los SVG como imagen y no carga fuentes externas. La terminal usa la pila monoespaciada del
@@ -18,13 +20,13 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PERSONA, TERMINAL, STACK, DESTACADOS } from './config.mjs';
+import { PERFIL, BANNER, TERMINAL, STACK, DESTACADOS } from './config.mjs';
 
 const AQUI = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (n, def) => { const i = process.argv.indexOf(n); return i > 0 ? resolve(process.argv[i + 1]) : def; };
-const SALIDA = arg('--salida', join(AQUI, 'assets'));
-const DATOS = arg('--datos', join(AQUI, 'assets/datos.json'));
-const ORG = arg('--org', null);
+const SALIDA = join(AQUI, PERFIL.salida);
+const DATOS = arg('--datos', join(SALIDA, 'datos.json'));
+const ORG = PERFIL.tipo === 'org';
 const BRAND = join(AQUI, 'brand');
 const leer = (p) => readFileSync(join(BRAND, p), 'utf8');
 const version = leer('VERSION').trim();
@@ -162,21 +164,13 @@ function chips(M, lista, x, y, size = 22, puntos = PUNTOS) {
 }
 
 // ── 1. Cabeceras ───────────────────────────────────────────────────────────
-function bannerPersonal(m) {
-  const M = MODO[m], H = 440, f = fondoVidrio(W, H, m);
-  return envolver(W, H, `${PERSONA.nombre} · ${PERSONA.rol}`, f.defs, f.capas + `<g class="entra">` +
-    insertar('logo/willedtech-horizontal.svg', X, 64, 40, M.tinta).svg +
-    titulo(PERSONA.nombre, 92, X - 4, 222, M.tinta) +
-    texto(PERSONA.rol, 'texto', 30, X, 284, M.suave) +
-    chips(M, PERSONA.chips, X, 324) + `</g>`);
-}
-function bannerOrg(m) {
-  const M = MODO[m], H = 420, f = fondoVidrio(W, H, m);
-  return envolver(W, H, 'WillEdTech · Tecnología educativa que se construye en vivo', f.defs, f.capas + `<g class="entra">` +
-    insertar('logo/willedtech-horizontal-lema.svg', X, 64, 92, M.tinta).svg +
-    titulo('Tecnología educativa que se', 58, X - 3, 262, M.tinta) +
-    titulo('construye en vivo', 58, X - 3, 330, M.tinta) +
-    texto('Plataformas, recursos y talleres abiertos para docentes y estudiantes', 'texto', 24, X, 380, M.tenue) + `</g>`);
+function banner(m) {
+  const M = MODO[m], B = BANNER, H = B.alto, f = fondoVidrio(W, H, m);
+  const o = [insertar(B.logo, X, 64, B.logoAlto, M.tinta).svg];
+  B.titulo.forEach((l, i) => o.push(titulo(l, B.tam, X - 4, B.y.titulo + i * B.tam * 1.17, M.tinta)));
+  o.push(texto(B.subtitulo, 'texto', B.tamSub, X, B.y.sub, ORG ? M.tenue : M.suave));
+  if (B.chips?.length) o.push(chips(M, B.chips, X, B.y.chips));
+  return envolver(W, H, `${B.titulo.join(' ')} · ${B.subtitulo}`, f.defs, f.capas + `<g class="entra">${o.join('')}</g>`);
 }
 
 // ── 2. Terminal ────────────────────────────────────────────────────────────
@@ -185,7 +179,7 @@ function terminal(m) {
   const lineas = TERMINAL.reduce((n, [, sal]) => n + 1 + sal.length + 0.5, 0);
   const H = Math.ceil(barra + pad * 2 + lineas * LH + LH);
   const o = [fondoPlano(M, W, H), `<path fill="${M.chip}" d="M0 ${barra}H${W}"/><path stroke="${M.borde}" stroke-width="1.5" d="M0 ${barra}H${W}"/>`,
-    icono('terminal', 32, 16, 32, M.acento), texto('william@willedtech: ~', 'texto', 22, 78, 40, M.tenue)];
+    icono('terminal', 32, 16, 32, M.acento), texto(PERFIL.prompt, 'texto', 22, 78, 40, M.tenue)];
   const t = (s, x, y, c, peso = 400) => `<text x="${x}" y="${y}" fill="${c}" font-family="${MONO}" font-size="26" font-weight="${peso}" xml:space="preserve">${esc(s)}</text>`;
   let y = barra + pad + 26;
   for (const [cmd, sal] of TERMINAL) {
@@ -205,8 +199,8 @@ function panel(m) {
   const cifras = [
     ['code', d.repos, 'Repositorios públicos'],
     ['star', d.estrellas, 'Estrellas recibidas'],
-    ['trend-up', d.contribuciones, 'Contribuciones en el año'],
-    ['users', d.seguidores, 'Personas que me siguen'],
+    ['trend-up', d.contribuciones, ORG ? 'Commits en el año' : 'Contribuciones en el año'],
+    ['users', d.seguidores, ORG ? 'Personas que la siguen' : 'Personas que me siguen'],
   ];
   const cw = (W - 2 * pad - 3 * gap) / 4, chH = 170, o = [];
   cifras.forEach(([ic, n, et], i) => {
@@ -236,7 +230,7 @@ function panel(m) {
   o.push(texto('Más', 'texto', 16, gx + 166, ly, M.tenue));
   // Lenguajes.
   const lx = pad + aw + gap, lw = W - pad - lx, colores = [v[500], O, Y, v[300], v[700], GR];
-  o.push(tarjeta(M, lx, ay, lw, ah), icono('code', lx + 28, ay + 26, 32, M.acento), texto('Lenguajes en mis repos', 'texto', 24, lx + 72, ay + 51, M.tinta));
+  o.push(tarjeta(M, lx, ay, lw, ah), icono('code', lx + 28, ay + 26, 32, M.acento), texto(ORG ? 'Lenguajes en sus repos' : 'Lenguajes en mis repos', 'texto', 24, lx + 72, ay + 51, M.tinta));
   d.lenguajes.slice(0, 6).forEach((l, i) => {
     const y = ay + 96 + i * 32, bx = lx + 200, bw = lw - 200 - 100;
     o.push(texto(l.nombre, 'texto', 19, lx + 28, y + 13, M.suave),
@@ -316,9 +310,43 @@ function escribir(dir, archivos) {
   console.log(`${Object.keys(archivos).length} archivos en ${dir}`);
 }
 escribir(SALIDA, {
-  ...ambos(bannerPersonal, 'banner'), ...ambos(terminal, 'terminal'), ...ambos(stack, 'stack'), ...ambos(familia, 'familia'),
+  ...ambos(banner, 'banner'), ...ambos(terminal, 'terminal'), ...ambos(familia, 'familia'),
+  ...(STACK.length ? ambos(stack, 'stack') : {}),
   ...(datos ? ambos(panel, 'panel') : {}),
   ...Object.assign({}, ...DESTACADOS.map((p, i) => ambos((m) => proyecto(p, m), `proyecto-${i + 1}`))),
 });
-if (!datos) console.log('Sin datos.json: no se generó el panel (lo genera la acción con tools/datos.mjs).');
-if (ORG) escribir(join(ORG, 'profile/assets'), { ...ambos(bannerOrg, 'banner'), ...ambos(familia, 'familia') });
+if (!datos) console.log('Sin datos.json: no se generó el panel ni la actividad (los genera la acción con tools/datos.mjs).');
+
+// ── 7. Actividad en el README (texto con enlaces, cambia sola con el modo) ──
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const diaCorto = (iso) => { const f = new Date(new Date(iso).toLocaleString('en-US', { timeZone: 'America/Bogota' })); return `${f.getDate()} ${MESES[f.getMonth()]}`; };
+const md = (t) => String(t ?? '').replace(/[|<>\[\]]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
+const enlaceRepo = (r) => `[${r.split('/')[1]}](https://github.com/${r})`;
+function lineaActividad(a) {
+  const yo = !ORG;
+  switch (a.tipo) {
+    case 'repo': return `${yo ? 'Creé' : 'Nuevo repositorio:'} ${yo ? 'el repositorio ' : ''}${enlaceRepo(a.repo)}${a.descripcion ? `: ${md(a.descripcion)}` : ''}`;
+    case 'version': return `${yo ? 'Publiqué' : 'Se publicó'} la versión [${md(a.tag)}](${a.url}) de ${enlaceRepo(a.repo)}`;
+    case 'commits': return a.n ? `${a.n} ${a.n === 1 ? 'commit' : 'commits'} en ${enlaceRepo(a.repo)}` : `Cambios en ${enlaceRepo(a.repo)}`;
+    case 'pr': return `${yo ? 'Abrí' : 'Se abrió'} [#${a.numero} ${md(a.titulo)}](${a.url}) en ${enlaceRepo(a.repo)}`;
+    case 'fusion': return `${yo ? 'Fusioné' : 'Se fusionó'} [#${a.numero} ${md(a.titulo)}](${a.url}) en ${enlaceRepo(a.repo)}`;
+    case 'issue': return `${yo ? 'Abrí' : 'Se abrió'} [#${a.numero} ${md(a.titulo)}](${a.url}) en ${enlaceRepo(a.repo)}`;
+  }
+}
+const README = join(AQUI, PERFIL.readme);
+if (datos && existsSync(README)) {
+  const actual = readFileSync(README, 'utf8');
+  const ini = '<!-- ACTIVIDAD:INICIO -->', fin = '<!-- ACTIVIDAD:FIN -->';
+  if (actual.includes(ini) && actual.includes(fin)) {
+    const act = (datos.actividad ?? []).slice(0, 8).map((a) => `- **${diaCorto(a.fecha)}** · ${lineaActividad(a)}`);
+    const nuevos = (datos.recientes ?? []).map((r) => `- ${enlaceRepo(r.repo)}${r.descripcion ? ` · ${md(r.descripcion)}` : ''} · <sub>${diaCorto(r.creado)}${r.lenguaje ? ` · ${r.lenguaje}` : ''}</sub>`);
+    const bloque = [ini, '',
+      '<table><tr><td valign="top" width="58%">', '', '**Actividad reciente**', '',
+      ...(act.length ? act : ['- Sin actividad pública en los últimos 90 días.']), '',
+      '</td><td valign="top">', '', '**Repositorios nuevos**', '', ...nuevos, '',
+      '</td></tr></table>', '',
+      `<sub>Se actualiza sola cada pocas horas con la actividad pública de GitHub · última vez: ${datos.actualizado}</sub>`, '', fin].join('\n');
+    const nuevo = actual.slice(0, actual.indexOf(ini)) + bloque + actual.slice(actual.indexOf(fin) + fin.length);
+    if (nuevo !== actual) { writeFileSync(README, nuevo); console.log(`Actividad actualizada en ${PERFIL.readme}`); }
+  }
+}

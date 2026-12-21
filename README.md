@@ -15,6 +15,11 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/panel-oscuro.svg"><source media="(prefers-color-scheme: light)" srcset="assets/panel-claro.svg"><img alt="Cifras de GitHub, actividad del último año y lenguajes" src="assets/panel-oscuro.svg" width="100%"></picture>
 
+### Lo último
+
+<!-- ACTIVIDAD:INICIO -->
+<!-- ACTIVIDAD:FIN -->
+
 ### Proyectos destacados
 
 <a href="https://github.com/herrerawilliamh/willedtech-forge"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proyecto-1-oscuro.svg"><source media="(prefers-color-scheme: light)" srcset="assets/proyecto-1-claro.svg"><img alt="WillEdTech Forge: Taller local de recursos para el docente. Empaqueta lo que creas y lo entrega a un curso de Author." src="assets/proyecto-1-oscuro.svg" width="49%"></picture></a>

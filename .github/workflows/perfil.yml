@@ -1,4 +1,4 @@
-# Actualiza las imágenes del perfil con datos públicos de GitHub una vez al día.
+# Actualiza las imágenes y la actividad del perfil con datos públicos de GitHub cada tres horas.
 # Para contar también las contribuciones privadas en el calendario, activa en tu perfil
 # "Include private contributions on my profile". Si GITHUB_TOKEN no alcanza, guarda un token
 # de solo lectura como secreto PERFIL_TOKEN y se usará en su lugar.
@@ -6,7 +6,7 @@ name: Perfil
 
 on:
   schedule:
-    - cron: '17 11 * * *' # 06:17 en Colombia
+    - cron: '17 */3 * * *' # cada tres horas
   workflow_dispatch:
   push:
     paths:
@@ -33,14 +33,14 @@ jobs:
       - name: Verificar la copia del kit de marca
         run: node tools/brand-verify.mjs
       - name: Reunir datos públicos
-        run: node tools/datos.mjs --usuario ${{ github.repository_owner }}
+        run: node tools/datos.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.PERFIL_TOKEN || github.token }}
-      - name: Generar imágenes
+      - name: Generar imágenes y actividad
         run: node tools/generar.mjs
       - name: Guardar cambios
         run: |
-          git add assets
+          git add assets README.md
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
