@@ -23,7 +23,7 @@
 
 **Actividad reciente**
 
-- **20 dic** · Abrí [#1 Renueva la portada de la organización con la marca WillEdTech](https://github.com/willedtech/.github/pull/1) en [.github](https://github.com/willedtech/.github)
+- **20 dic** · Abrí [#1 Portada de la organización tipo panel, con actividad automática](https://github.com/willedtech/.github/pull/1) en [.github](https://github.com/willedtech/.github)
 - **20 dic** · Abrí [#1 Perfil tipo panel con la marca WillEdTech y datos reales](https://github.com/herrerawilliamh/herrerawilliamh/pull/1) en [herrerawilliamh](https://github.com/herrerawilliamh/herrerawilliamh)
 - **18 dic** · 1 commit en [willedtech-forge](https://github.com/herrerawilliamh/willedtech-forge)
 - **4 dic** · 1 commit en [breaklab-inventario](https://github.com/breaklab-uniminuto-virtual/breaklab-inventario)
