@@ -18,6 +18,31 @@
 ### Lo último
 
 <!-- ACTIVIDAD:INICIO -->
+
+<table><tr><td valign="top" width="58%">
+
+**Actividad reciente**
+
+- **20 dic** · Abrí [#1 ](undefined) en [.github](https://github.com/willedtech/.github)
+- **20 dic** · Abrí [#1 ](undefined) en [herrerawilliamh](https://github.com/herrerawilliamh/herrerawilliamh)
+- **18 dic** · Cambios en [willedtech-forge](https://github.com/herrerawilliamh/willedtech-forge)
+- **4 dic** · Cambios en [breaklab-inventario](https://github.com/breaklab-uniminuto-virtual/breaklab-inventario)
+- **2 dic** · Cambios en [curso-desarrollo-de-software-orientado-a-la-web](https://github.com/herrerawilliamh/curso-desarrollo-de-software-orientado-a-la-web)
+- **27 nov** · Cambios en [moodle-theme_willedtech](https://github.com/herrerawilliamh/moodle-theme_willedtech)
+
+</td><td valign="top">
+
+**Repositorios nuevos**
+
+- [firma-imagenes](https://github.com/herrerawilliamh/firma-imagenes) · PNG de la firma de correo de WillEdTech (alojados para Gmail) · <sub>11 dic</sub>
+- [ova-ecopulse9-iot](https://github.com/herrerawilliamh/ova-ecopulse9-iot) · <sub>8 dic · CSS</sub>
+- [curso-desarrollo-de-software-orientado-a-la-web](https://github.com/herrerawilliamh/curso-desarrollo-de-software-orientado-a-la-web) · <sub>2 dic</sub>
+- [willedtech-forge](https://github.com/herrerawilliamh/willedtech-forge) · <sub>28 nov · HTML</sub>
+
+</td></tr></table>
+
+<sub>Se actualiza sola cada pocas horas con la actividad pública de GitHub · última vez: 2026-12-21</sub>
+
 <!-- ACTIVIDAD:FIN -->
 
 ### Proyectos destacados

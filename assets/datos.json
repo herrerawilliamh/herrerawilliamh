@@ -1,6 +1,7 @@
 {
- "usuario": "herrerawilliamh",
- "actualizado": "2026-12-20",
+ "cuenta": "herrerawilliamh",
+ "tipo": "persona",
+ "actualizado": "2026-12-21",
  "seguidores": 45,
  "repos": 54,
  "estrellas": 5,
@@ -1570,6 +1571,10 @@
    [
     "2026-12-20",
     2
+   ],
+   [
+    "2026-12-21",
+    0
    ]
   ]
  ],
@@ -1623,6 +1628,74 @@
    "estrellas": 0,
    "bifurcaciones": 0,
    "lenguaje": "CSS"
+  }
+ ],
+ "recientes": [
+  {
+   "repo": "herrerawilliamh/firma-imagenes",
+   "url": "https://github.com/herrerawilliamh/firma-imagenes",
+   "descripcion": "PNG de la firma de correo de WillEdTech (alojados para Gmail)",
+   "creado": "2026-12-11T15:23:16Z",
+   "lenguaje": null
+  },
+  {
+   "repo": "herrerawilliamh/ova-ecopulse9-iot",
+   "url": "https://github.com/herrerawilliamh/ova-ecopulse9-iot",
+   "descripcion": "",
+   "creado": "2026-12-09T04:55:17Z",
+   "lenguaje": "CSS"
+  },
+  {
+   "repo": "herrerawilliamh/curso-desarrollo-de-software-orientado-a-la-web",
+   "url": "https://github.com/herrerawilliamh/curso-desarrollo-de-software-orientado-a-la-web",
+   "descripcion": "",
+   "creado": "2026-12-03T02:26:35Z",
+   "lenguaje": null
+  },
+  {
+   "repo": "herrerawilliamh/willedtech-forge",
+   "url": "https://github.com/herrerawilliamh/willedtech-forge",
+   "descripcion": "",
+   "creado": "2026-11-29T03:50:16Z",
+   "lenguaje": "HTML"
+  }
+ ],
+ "actividad": [
+  {
+   "tipo": "pr",
+   "repo": "willedtech/.github",
+   "fecha": "2026-12-20T23:15:44Z",
+   "numero": 1
+  },
+  {
+   "tipo": "pr",
+   "repo": "herrerawilliamh/herrerawilliamh",
+   "fecha": "2026-12-20T23:15:42Z",
+   "numero": 1
+  },
+  {
+   "tipo": "commits",
+   "repo": "herrerawilliamh/willedtech-forge",
+   "fecha": "2026-12-18T21:22:43Z",
+   "n": null
+  },
+  {
+   "tipo": "commits",
+   "repo": "breaklab-uniminuto-virtual/breaklab-inventario",
+   "fecha": "2026-12-05T00:47:49Z",
+   "n": null
+  },
+  {
+   "tipo": "commits",
+   "repo": "herrerawilliamh/curso-desarrollo-de-software-orientado-a-la-web",
+   "fecha": "2026-12-03T02:34:39Z",
+   "n": null
+  },
+  {
+   "tipo": "commits",
+   "repo": "herrerawilliamh/moodle-theme_willedtech",
+   "fecha": "2026-11-27T19:29:13Z",
+   "n": null
   }
  ]
 }
